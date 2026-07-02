@@ -49,15 +49,26 @@ def generate(req: GenerateRequest):
                 ),
             )
         elif req.on_overflow == "clamp":
-            # TODO(Human): shrink max_tokens so prompt_len + max_tokens == MAX_ALLOWED_LENGTH.
-            # What should happen if prompt_len alone already exceeds MAX_ALLOWED_LENGTH
-            # (i.e. the clamp would make max_tokens negative)? Decide and handle it.
-            raise NotImplementedError("clamp overflow policy not implemented yet")
+            if prompt_len >= MAX_ALLOWED_LENGTH:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"prompt_len ({prompt_len}) alone meets or exceeds the limit "
+                        f"({MAX_ALLOWED_LENGTH}); clamping max_tokens can't help"
+                    ),
+                )
+            max_tokens = MAX_ALLOWED_LENGTH - prompt_len
         elif req.on_overflow == "truncate":
-            # TODO(Human): shorten the prompt (prompt_ids) so it keeps only as many tokens
-            # as fit alongside max_tokens. Keep the START or the END of the prompt?
-            # (Hint: for a language model continuing text, which end matters more for context?)
-            raise NotImplementedError("truncate overflow policy not implemented yet")
+            if max_tokens >= MAX_ALLOWED_LENGTH:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"max_tokens ({max_tokens}) alone meets or exceeds the limit "
+                        f"({MAX_ALLOWED_LENGTH}); truncating the prompt can't help"
+                    ),
+                )
+            max_prompt_length = MAX_ALLOWED_LENGTH - max_tokens
+            prompt_ids = prompt_ids[-max_prompt_length:]
         else:
             raise HTTPException(status_code=400, detail=f"unknown on_overflow value: {req.on_overflow!r}")
 
