@@ -1,0 +1,7 @@
+{
+  "path": "/Users/neo/Code/NANOCHAT_from_scratch_exercise/checkpoints/final_model.pt",
+  "sha256": "c9e643504301cfc2e53744d32608a520dae5ccb6807716d8ae3d65698cbc4043",
+  "size_bytes": 43174085,
+  "torch_version": "2.12.1",
+  "pinned_at": "2026-07-02T04:33:06Z"
+}
