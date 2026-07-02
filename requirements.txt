@@ -12,7 +12,7 @@ idna==3.18
 Jinja2==3.1.6
 MarkupSafe==3.0.3
 mpmath==1.3.0
--e git+ssh://git@github-CJ/CJdev232/NANOCHAT_from_scratch_exercise.git@7dc5bac2d132a91aa2887c9bf7af39e43aa477f5#egg=nanochat
+-e git+ssh://git@github-CJ/CJdev232/NANOCHAT_from_scratch_exercise.git@257484591f120e56aebb41bce10520dea7f1605d#egg=nanochat&subdirectory=../../.worktrees/mlops-packaging
 networkx==3.6.1
 pydantic==2.13.4
 pydantic_core==2.46.4
