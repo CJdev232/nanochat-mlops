@@ -55,7 +55,7 @@ curl -X POST http://127.0.0.1:8000/generate \
   -d '{"prompt": "To be or not to", "max_tokens": 50}'
 ```
 
-**Note:** `model.py`'s `CHECKPOINT_PATH` currently points at an absolute local path to the source project's checkpoint file. This is a known limitation for anyone trying to run this outside the original machine — the checkpoint artifact itself isn't distributed here.
+**Note:** `model.py`'s `CHECKPOINT_PATH` currently points at an absolute local path to the source project's checkpoint file, and `requirements.txt`'s `nanochat` dependency resolves to a private repository (`CJdev232/NANOCHAT_from_scratch_exercise`, `mlops-packaging` branch). Neither is fetchable by anyone outside this project's author — this repo documents a working system, but isn't yet a `pip install`-and-go reproduction for external readers.
 
 ## Design history
 
